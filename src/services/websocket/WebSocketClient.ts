@@ -63,7 +63,7 @@ export class WebSocketClient {
           // Send PONG immediately
           this.send({
             type: 'PONG',
-            echo: msg.payload.challenge,
+            echo: msg.challenge,
           })
         }
         // Add to buffer and process if ready

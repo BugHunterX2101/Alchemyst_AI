@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { createMessagesSlice, MessagesSlice } from './slices/messagesSlice'
+import { createMessagesSlice, MessagesSlice } from './slices/messageSlice'
 import { createToolCallsSlice, ToolCallsSlice } from './slices/toolCallsSlice'
 import { createContextSlice, ContextSlice } from './slices/contextSlice'
 import { createTimelineSlice, TimelineSlice } from './slices/timelineSlice'
@@ -11,10 +11,10 @@ export type StoreState = MessagesSlice &
   TimelineSlice &
   ConnectionSlice
 
-export const useStore = create<StoreState>((set, get) => ({
-  ...createMessagesSlice(set, get),
-  ...createToolCallsSlice(set, get),
-  ...createContextSlice(set, get),
-  ...createTimelineSlice(set, get),
-  ...createConnectionSlice(set, get),
+export const useStore = create<StoreState>((set, get, api) => ({
+  ...createMessagesSlice(set, get, api),
+  ...createToolCallsSlice(set, get, api),
+  ...createContextSlice(set, get, api),
+  ...createTimelineSlice(set, get, api),
+  ...createConnectionSlice(set, get, api),
 }))

@@ -6,7 +6,7 @@ export interface ContextSlice {
   addContextSnapshot: (contextId: string, snapshot: ContextSnapshot) => void
 }
 
-export const createContextSlice: StateCreator<ContextSlice, [], [], ContextSlice> = (set) => ({
+export const createContextSlice: StateCreator<ContextSlice, [], [], ContextSlice> = (set, _get, _api) => ({
   contextSnapshots: {},
   addContextSnapshot: (contextId, snapshot) => {
     set((state) => {

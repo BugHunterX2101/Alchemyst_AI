@@ -13,7 +13,7 @@ export interface MessagesSlice {
 // ToolCall import from types
 import { ToolCall } from '@/types'
 
-export const createMessagesSlice: StateCreator<MessagesSlice, [], [], MessagesSlice> = (set, get) => ({
+export const createMessagesSlice: StateCreator<MessagesSlice, [], [], MessagesSlice> = (set, get, _api) => ({
   messages: [],
   addMessage: (message) => {
     const id = message.id || crypto.randomUUID()

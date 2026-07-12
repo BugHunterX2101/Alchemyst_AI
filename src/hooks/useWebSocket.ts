@@ -10,6 +10,7 @@ export function useWebSocket() {
     setConnectionState,
     setLastProcessedSeq,
     lastProcessedSeq,
+    setWsClient,
   } = useStore()
 
   useEffect(() => {
@@ -27,31 +28,23 @@ export function useWebSocket() {
     )
 
     wsClientRef.current = client
-
-    // Store client in state for sending messages (e.g., TOOL_ACK)
-    useStore.setState({ wsClient: client })
+    setWsClient(client)
 
     return () => {
       client.close()
-      useStore.setState({ wsClient: null })
+      setWsClient(null)
     }
-  }, []) // only once
+  }, [setConnectionState, setLastProcessedSeq, lastProcessedSeq, setWsClient])
 
   // Send user message
-  const sendUserMessage = (content: string) => {
+  const sendMessage = (content: string, streamId: string) => {
     const client = wsClientRef.current
     if (client) {
-      client.send({ type: 'USER_MESSAGE', content })
-      useStore.getState().addMessage({
-        role: 'user',
-        content,
-        status: 'complete',
-        toolCalls: [],
-      })
+      client.send({ type: 'USER_MESSAGE', content, streamId })
     } else {
       console.warn('WebSocket not connected')
     }
   }
 
-  return { sendUserMessage, connectionState }
+  return { sendMessage, connectionState }
 }

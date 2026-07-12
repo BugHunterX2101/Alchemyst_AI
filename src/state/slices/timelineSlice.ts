@@ -6,7 +6,7 @@ export interface TimelineSlice {
   addTimelineEvent: (event: Omit<TimelineEvent, 'timestamp'>) => void
 }
 
-export const createTimelineSlice: StateCreator<TimelineSlice, [], [], TimelineSlice> = (set) => ({
+export const createTimelineSlice: StateCreator<TimelineSlice, [], [], TimelineSlice> = (set, _get, _api) => ({
   timelineEvents: [],
   addTimelineEvent: (event) => {
     set((state) => ({

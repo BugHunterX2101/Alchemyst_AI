@@ -7,7 +7,7 @@ export interface ToolCallsSlice {
   resolveToolCall: (callId: string, result: any) => void
 }
 
-export const createToolCallsSlice: StateCreator<ToolCallsSlice, [], [], ToolCallsSlice> = (set) => ({
+export const createToolCallsSlice: StateCreator<ToolCallsSlice, [], [], ToolCallsSlice> = (set, _get, _api) => ({
   toolCalls: {},
   addToolCall: (toolCall) => {
     set((state) => ({
